@@ -3,6 +3,7 @@ package de.qomen.unsortierer.client;
 import de.qomen.unsortierer.InventoryClickPlanner;
 import de.qomen.unsortierer.MinecraftClickPlan;
 import de.qomen.unsortierer.UnsortiererMod;
+import de.qomen.unsortierer.ChaosPayload;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
@@ -25,9 +26,9 @@ public final class ClientChaos {
         List<ItemStack> expected;
         int next;
         int wait;
-        Run(AbstractContainerScreen<?> screen, List<Slot> slots, InventoryClickPlanner.Plan<ItemStack> plan) {
+        Run(AbstractContainerScreen<?> screen, AbstractContainerMenu menu, List<Slot> slots, InventoryClickPlanner.Plan<ItemStack> plan) {
             this.screen = screen;
-            this.menu = screen.getMenu();
+            this.menu = menu;
             this.slots = slots;
             this.plan = plan;
             this.expected = plan.initial();
@@ -42,13 +43,30 @@ public final class ClientChaos {
                 || !client.player.isAlive() || ClientPranks.frozen() || client.player.containerMenu != screen.getMenu()
                 || !screen.getMenu().getCarried().isEmpty()) return;
         List<Slot> slots = UnsortiererMod.selectSlots(screen.getMenu(), client.player.getInventory(), target);
+        prepare(client, screen, screen.getMenu(), slots, false);
+    }
+
+    /** A chat-triggered permutation also works with no inventory screen open. */
+    public static void startInventoryTwist(Minecraft client) {
+        if (run != null || client.player == null || client.gameMode == null || client.player.isSpectator()
+                || !client.player.isAlive() || client.player.isCreative() || ClientPranks.frozen()) return;
+        var menu = client.player.containerMenu;
+        if (!UnsortiererMod.supports(menu) || !menu.getCarried().isEmpty()) return;
+        List<Slot> slots = UnsortiererMod.selectSlots(menu, client.player.getInventory(), ChaosPayload.INVENTORY);
+        if (slots.size() != 36) return;
+        prepare(client, null, menu, slots, true);
+    }
+
+    private static void prepare(Minecraft client, AbstractContainerScreen<?> screen, AbstractContainerMenu menu,
+                                List<Slot> slots, boolean twist) {
         if (slots.isEmpty() || slots.stream().anyMatch(s -> !s.isActive() || !s.mayPickup(client.player))) return;
         List<ItemStack> contents = slots.stream().map(s -> s.getItem().copy()).toList();
         int buffer = -1;
         for (int i = 0; i < slots.size(); i++) {
             if (slots.get(i).container == client.player.getInventory() && slots.get(i).getContainerSlot() == 0) buffer = i;
         }
-        var plan = MinecraftClickPlan.create(contents, new Random(), buffer);
+        var plan = twist ? MinecraftClickPlan.twist(contents, new Random(), buffer)
+                : MinecraftClickPlan.create(contents, new Random(), buffer);
         for (var batch : plan.batches()) {
             for (int i = 0; i < slots.size(); i++) {
                 ItemStack stack = batch.after().get(i);
@@ -63,7 +81,7 @@ public final class ClientChaos {
             message(client, "unsortierer.message.nothing");
             return;
         }
-        run = new Run(screen, slots, plan);
+        run = new Run(screen, menu, slots, plan);
         message(client, "unsortierer.message.working");
     }
 
@@ -71,7 +89,7 @@ public final class ClientChaos {
         Run current = run;
         if (current == null) return;
         if (client.player == null || client.gameMode == null || !client.player.isAlive()
-                || client.gui.screen() != current.screen || client.player.containerMenu != current.menu
+                || (current.screen != null && client.gui.screen() != current.screen) || client.player.containerMenu != current.menu
                 || ClientPranks.frozen()) {
             cancel();
             return;

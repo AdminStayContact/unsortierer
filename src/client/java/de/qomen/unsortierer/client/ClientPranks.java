@@ -68,6 +68,7 @@ public final class ClientPranks {
             case HANGOVER -> ClientOverlays.pumpkin();
             case TRIP -> ClientOverlays.trip();
             case TWIST -> ClientHotbar.twist(client);
+            case TWISTINV -> ClientChaos.startInventoryTwist(client);
             case FREE -> ClientOverlays.stop();
             case FREEZE -> {
                 ClientChaos.cancel();

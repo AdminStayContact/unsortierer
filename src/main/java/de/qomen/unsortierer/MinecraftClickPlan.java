@@ -15,4 +15,7 @@ public final class MinecraftClickPlan {
     public static InventoryClickPlanner.Plan<ItemStack> create(List<ItemStack> contents, RandomGenerator random, int hotbarBufferIndex) {
         return InventoryClickPlanner.plan(contents, STACKS, random, hotbarBufferIndex);
     }
+    public static InventoryClickPlanner.Plan<ItemStack> twist(List<ItemStack> contents, RandomGenerator random, int hotbarBufferIndex) {
+        return InventoryClickPlanner.permutation(contents, STACKS, random, hotbarBufferIndex);
+    }
 }

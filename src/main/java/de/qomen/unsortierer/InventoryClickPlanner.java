@@ -22,10 +22,19 @@ public final class InventoryClickPlanner {
     private InventoryClickPlanner() { }
 
     public static <T> Plan<T> plan(List<T> input, Stacks<T> stacks, RandomGenerator random, int hotbarBufferIndex) {
+        return plan(input, stacks, random, hotbarBufferIndex, true);
+    }
+
+    /** Reorders whole stacks without splitting or merging them. */
+    public static <T> Plan<T> permutation(List<T> input, Stacks<T> stacks, RandomGenerator random, int hotbarBufferIndex) {
+        return plan(input, stacks, random, hotbarBufferIndex, false);
+    }
+
+    private static <T> Plan<T> plan(List<T> input, Stacks<T> stacks, RandomGenerator random, int hotbarBufferIndex, boolean splitStacks) {
         List<T> state = new ArrayList<>(snapshot(input, stacks));
         List<T> initial = snapshot(input, stacks);
         List<Batch<T>> batches = new ArrayList<>();
-        while (true) {
+        while (splitStacks) {
             List<Integer> empty = new ArrayList<>();
             List<Integer> splittable = new ArrayList<>();
             for (int i = 0; i < state.size(); i++) {

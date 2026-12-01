@@ -12,8 +12,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class NewEffectsTest {
     @Test
     void allNewCommandsAreOwnerOnlyAndMeisterUsesTheRequestedName() {
-        String[] commands = {".matrix", ".update", ".Mirror", ".Meister", ".Twist", ".orgasm", ".hangover", ".run", ".trip"};
-        ChatCommands.Action[] actions = {MATRIX, UPDATE, MIRROR, MEISTER, TWIST, BOUNCE, HANGOVER, RUN, TRIP};
+        String[] commands = {".matrix", ".update", ".Mirror", ".Meister", ".Twist", ".Twistinv", ".orgasm", ".hangover", ".run", ".trip"};
+        ChatCommands.Action[] actions = {MATRIX, UPDATE, MIRROR, MEISTER, TWIST, TWISTINV, BOUNCE, HANGOVER, RUN, TRIP};
         for (int i = 0; i < commands.length; i++) {
             assertEquals(actions[i], new ChatCommands().receive("xqomenx", commands[i], 0).action());
             assertEquals(NONE, new ChatCommands().receive("WilderGeist", commands[i], 0).action());

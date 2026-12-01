@@ -187,6 +187,61 @@ class VanillaClickIntegrationTest {
         assertTrue(menu.getCarried().isEmpty());
     }
 
+    @Test
+    void twistinvPermutesAll36SlotsAndPreservesWholeStacksEquipmentAndOpenChests() {
+        for (boolean openChest : new boolean[]{false, true}) {
+            Fixture fixture = fixture();
+            for (int seed = 0; seed < 30; seed++) {
+                for (int i = 0; i < 36; i++) {
+                    ItemStack stack = (i + seed) % 5 == 0 ? ItemStack.EMPTY
+                            : new ItemStack(Items.DIAMOND, 1 + (i + seed) % 64);
+                    if (!stack.isEmpty()) stack.set(DataComponents.CUSTOM_NAME, Component.literal("Stack " + i));
+                    fixture.inventory().setItem(i, stack);
+                }
+                ItemStack bundle = new ItemStack(Items.BUNDLE);
+                bundle.set(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY.copyWithContents(
+                        java.util.stream.Stream.of(new ItemStack(Items.EMERALD, 17))));
+                ItemStack shulker = new ItemStack(Items.SHULKER_BOX);
+                shulker.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND, 64))));
+                fixture.inventory().setItem(0, bundle);
+                fixture.inventory().setItem(1, shulker);
+                SimpleContainer chest = new SimpleContainer(27);
+                chest.setItem(0, new ItemStack(Items.EMERALD, 47));
+                AbstractContainerMenu menu = openChest ? ChestMenu.threeRows(1, fixture.inventory(), chest)
+                        : new InventoryMenu(fixture.inventory(), true, fixture.player());
+                List<Slot> slots = UnsortiererMod.selectSlots(menu, fixture.inventory(), ChaosPayload.INVENTORY);
+                assertEquals(36, slots.size());
+                List<Slot> untouched = menu.slots.stream().filter(slot -> !slots.contains(slot)).toList();
+                List<ItemStack> outside = untouched.stream().map(slot -> slot.getItem().copy()).toList();
+                List<ItemStack> original = slots.stream().map(slot -> slot.getItem().copy()).toList();
+                int buffer = java.util.stream.IntStream.range(0, slots.size())
+                        .filter(i -> slots.get(i).getContainerSlot() == 0).findFirst().orElseThrow();
+                var plan = MinecraftClickPlan.twist(original, new Random(seed), buffer);
+                for (var batch : plan.batches()) {
+                    for (var click : batch.clicks()) {
+                        assertEquals(InventoryClickPlanner.Operation.SWAP, click.operation());
+                        menu.clicked(slots.get(click.slot()).index, click.button(), ContainerInput.SWAP, fixture.player());
+                    }
+                    assertTrue(menu.getCarried().isEmpty());
+                    for (int i = 0; i < slots.size(); i++) assertTrue(ItemStack.matches(batch.after().get(i), slots.get(i).getItem()));
+                }
+                // Compare exact stacks, including count, names and nested container contents.
+                List<ItemStack> remaining = new ArrayList<>(original);
+                for (Slot slot : slots) {
+                    int match = java.util.stream.IntStream.range(0, remaining.size())
+                            .filter(i -> ItemStack.matches(remaining.get(i), slot.getItem())).findFirst().orElse(-1);
+                    assertTrue(match >= 0, "Stack changed or duplicated");
+                    remaining.remove(match);
+                }
+                assertTrue(remaining.isEmpty());
+                assertTrue(java.util.stream.IntStream.range(0, 36)
+                        .anyMatch(i -> !ItemStack.matches(original.get(i), slots.get(i).getItem())));
+                for (int i = 0; i < untouched.size(); i++) assertTrue(ItemStack.matches(outside.get(i), untouched.get(i).getItem()));
+                assertEquals(47, chest.getItem(0).getCount());
+            }
+        }
+    }
+
     private void fill(SimpleContainer storage, long seed) {
         Random random = new Random(seed);
         for (int i = 0; i < storage.getContainerSize(); i++) {

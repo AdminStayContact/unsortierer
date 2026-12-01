@@ -165,6 +165,20 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   Mischt nur die neun Hotbar-Plätze 1 bis 9 zufällig. Stapelgrößen,
   übriges Inventar, Rüstung und Truhen bleiben unverändert.
 
+.Twistinv
+  Mischt alle 36 normalen Inventarplätze einschließlich der neun
+  Hotbar-Plätze. Ganze Stapel werden zufällig vertauscht, ohne Items
+  aufzuteilen oder zusammenzulegen. Namen, Haltbarkeit und Inhalte von
+  Bündeln und Shulkerkisten bleiben erhalten. Rüstung, Nebenhand,
+  Herstellungsfelder und eine geöffnete Truhe werden nicht gemischt.
+
+  Das Inventar muss dafür nicht geöffnet sein. Der Vorgang läuft in
+  kurzen Schritten und kann einige Sekunden dauern. Währenddessen
+  keine Items benutzen oder droppen und kein anderes Behältermenü
+  öffnen. Bei geänderten Inhalten hält die Mod an. Ein Gegenstand am
+  Mauszeiger muss zuerst abgelegt werden. Eine bereits laufende
+  Chaos-Aktion wird nicht unterbrochen. Nur xqomenx darf .Twistinv nutzen.
+
 .orgasm
   Lässt den Mod-Nutzer zwei Minuten wiederholt springen und jeweils
   in der Luft ducken. Auf dem Boden wird das Ducken wieder freigegeben,
