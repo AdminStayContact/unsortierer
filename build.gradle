@@ -1,0 +1,88 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = 'unsortierer' }
+
+repositories { mavenCentral() }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        unsortierer {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+sourceSets { installer }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    testImplementation platform('org.junit:junit-bom:5.14.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-core:5.24.0'
+    testImplementation sourceSets.installer.output
+}
+
+tasks.register('installerJar', Jar) {
+    from sourceSets.installer.output
+    archiveFileName = 'installer.jar'
+    destinationDirectory = layout.buildDirectory.dir('installer')
+    manifest { attributes 'Main-Class': 'de.qomen.unsortierer.update.UpdateInstaller' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+processResources {
+    dependsOn tasks.named('installerJar')
+    from(tasks.named('installerJar').flatMap { it.archiveFile }) { into 'assets/unsortierer/update' }
+    def modVersion = project.version
+    inputs.property 'version', modVersion
+    filesMatching('fabric.mod.json') { expand version: modVersion }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+test { useJUnitPlatform() }
+
+// Exercise the packaged mod through Fabric's real client class loader without a window.
+sourceSets {
+    smokeTest {
+        compileClasspath = sourceSets.client.compileClasspath
+        runtimeClasspath = output.classesDirs + sourceSets.client.runtimeClasspath - sourceSets.main.output - sourceSets.client.output
+    }
+}
+
+tasks.register('clientSmokeTest', JavaExec) {
+    group = 'verification'
+    description = 'Loads the packaged mod and its screen mixin through the Fabric client loader.'
+    dependsOn tasks.named('jar'), tasks.named('smokeTestClasses')
+    classpath = sourceSets.smokeTest.runtimeClasspath + files(tasks.named('jar').flatMap { it.archiveFile })
+    mainClass = 'de.qomen.unsortierer.smoke.ClientBootstrapSmoke'
+    systemProperty 'fabric.development', 'true'
+    systemProperty 'java.awt.headless', 'true'
+    workingDir = layout.buildDirectory.dir('client-smoke')
+    doFirst { workingDir.mkdirs() }
+}
+
+check { dependsOn tasks.named('clientSmokeTest') }
+
+jar {
+    from('LICENSE') { rename { 'LICENSE_unsortierer' } }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

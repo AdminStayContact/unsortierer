@@ -1,0 +1,17 @@
+{
+  "unsortierer.button.storage": "Chest: Chaos",
+  "unsortierer.button.inventory": "Inv.: Chaos",
+  "unsortierer.button.storage.short": "C!",
+  "unsortierer.button.inventory.short": "I!",
+  "unsortierer.tooltip.storage": "Completely shuffle storage and randomly split stacks into available slots.",
+  "unsortierer.tooltip.inventory": "Completely shuffle your inventory and hotbar and split stacks. Armor and offhand stay in place.",
+  "unsortierer.tooltip.unavailable": "Open storage or your normal player inventory to make a mess.",
+  "unsortierer.message.cursor": "Put down the item on your cursor first.",
+  "unsortierer.message.changed": "The contents just changed. Please click again.",
+  "unsortierer.message.working": "Making a mess … Keep this screen open. Esc closes the screen.",
+  "unsortierer.message.interrupted": "Stopped: contents changed or the server rejected a click.",
+  "unsortierer.message.done": "Chaos complete!",
+  "unsortierer.message.nothing": "There is nothing to shuffle here.",
+  "unsortierer.message.restricted": "These slots do not allow unrestricted placement.",
+  "unsortierer.message.frozen": "The chaos buttons are disabled during freeze."
+}

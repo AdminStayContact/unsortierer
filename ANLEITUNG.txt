@@ -1,0 +1,247 @@
+UNSORTIERER 1.2 – FABRIC FÜR MINECRAFT JAVA 26.3
+================================================
+
+INSTALLATION / UPDATE
+
+Minecraft schließen. Alle älteren unsortierer-*.jar aus dem mods-Ordner
+entfernen und die aktuelle unsortierer-<Version>+26.3.jar hineinlegen. Nur eine Version
+von Unsortierer verwenden. Fabric API 0.166.2+26.3 oder eine passende
+neuere Fabric API muss ebenfalls im mods-Ordner liegen. Eine bereits
+passende Fabric API beim Update behalten.
+
+Minecraft über Fabric für Version 26.3 starten. Benötigt werden
+Fabric Loader ab 0.20.1 und Java 25. Die Spielversion heißt offiziell
+26.3, ohne 1. davor. Die Mod ist für Java Edition, nicht für Bedrock.
+Fabric installieren: https://fabricmc.net/use/installer/
+
+Im Modrinth-Launcher den mods-Ordner des tatsächlich gestarteten
+Profils verwenden, nicht den Ordner einer anderen Installation.
+
+TRUHEN UND INVENTAR – JETZT OHNE SERVERINSTALLATION
+
+Die Chaos-Buttons benötigen ab 1.1.1 keine Unsortierer-Installation auf
+dem Server mehr. Sie verwenden normale Minecraft-Inventaraktionen.
+Das funktioniert auch im Einzelspieler. Server können solche Aktionen
+mit eigenen Plugins einschränken; solche Einschränkungen werden nicht
+umgangen.
+
+Truhe öffnen und oben auf "Truhe: Chaos" drücken. Der Inhalt wird
+zufällig verteilt; Stapel werden auf freie Plätze aufgeteilt. Es werden
+möglichst viele Plätze belegt, solange genügend einzelne Items vorhanden
+sind. "Inventar: Chaos" wirkt auf die 27 normalen Inventarplätze und die
+9 Plätze der Schnellzugriffsleiste.
+
+Während "Chaos läuft" die Truhe bzw. das Inventar geöffnet lassen.
+Der Vorgang läuft sichtbar in Schritten; je nach Inhalt und Verbindung
+kann das einige Sekunden dauern. In dieser Zeit sind manuelle
+Inventarklicks gesperrt. Esc schließt die Oberfläche und beendet den
+Vorgang. Bereits ausgeführte Schritte bleiben.
+Ein Gegenstand am Mauszeiger muss vor dem Start abgelegt werden.
+
+Normale und große Truhen, Fässer, Endertruhen, Shulkerkisten und das
+normale Spielerinventar werden unterstützt. Rüstung, Nebenhand und
+Herstellungsfelder werden nicht gemischt. Ein Platz der Hotbar wird
+beim Austauschen kurz als Zwischenplatz verwendet und innerhalb jedes
+Schritts wiederhergestellt. Das verhindert Zusammenlegen gleichartiger
+Stapel und das versehentliche Befüllen von Bündeln.
+
+Falls der Server einen Klick ablehnt oder sich der Inhalt durch andere
+Spieler oder Trichter verändert, hält die Mod an und zeigt eine Meldung.
+Im Kreativ-Inventar und im Zuschauermodus sind die Buttons nicht aktiv.
+Bei wenig Platz über der Truhe heißen die kompakten Buttons T! und I!.
+
+CHATBEFEHLE UND BERECHTIGUNGEN
+
+Alle Aktionen werden auf dem Computer der Person mit dieser Mod
+innerhalb von Minecraft ausgeführt. Öffentliche Chatantworten und
+Serverbefehle werden unter ihrem eigenen Spielernamen gesendet.
+Wer die Mod nicht installiert hat, führt keine Aktionen aus.
+
+xqomenx: alle folgenden Befehle und normale Punkt-Nachrichten.
+WilderGeist: ausschließlich .sitz. Kein anderer Befehl und keine
+allgemeine Antwort auf seine sonstigen Punkt-Nachrichten.
+Alle anderen Spielernamen: keine Fernbefehle.
+
+Die Namen werden mit dem echten übermittelten Absenderprofil verglichen,
+nicht mit Spitznamen oder formatierten Chatzeilen. Groß-/Kleinschreibung
+spielt bei Namen und Befehlen keine Rolle. Der Punkt muss das erste
+Zeichen der Nachricht sein. Nach dem Punkt ist ein Leerzeichen erlaubt.
+
+BEFEHLSLISTE
+
+. oder .beliebiger normaler Text
+  Antwort: Jawohl, mein Meister, Ich Preise dich mein Gott Mein Herr Mein könig...
+  Diese ursprüngliche allgemeine Punkt-Funktion bleibt enthalten.
+  Zwischen diesen allgemeinen Antworten liegen mindestens fünf Sekunden.
+
+.,
+  Antwort: nein mein meister hat es mir verboten
+
+.sitz
+  Sendet /sit unter dem Account des Mod-Nutzers und sperrt Schleichen,
+  Springen und Sprinten für 60 Sekunden. Der Server muss /sit anbieten
+  und dem Spieler die Benutzung erlauben. xqomenx und WilderGeist
+  dürfen diesen Befehl auslösen.
+
+.komm
+  Der Mod-Nutzer kann 60 Sekunden nur geduckt gehen. Shift muss dafür
+  nicht gehalten werden. Springen und Sprinten sind in der Zeit gesperrt.
+
+.freeze (auch .freze)
+  Sperrt die Spielsteuerung für 60 Sekunden: Bewegung, Umschauen,
+  Springen, Angreifen, Benutzen, Inventar, Hotbar und Item-Droppen.
+  Chat und Esc bleiben nutzbar. Andere Programme und die Bedienung des
+  Computers werden nicht gesperrt. Schaden und Schwerkraft wirken weiter.
+
+.frei (auch .stop oder .stopp)
+  Beendet den aktuellen Bewegungs-/Sitz-/Freeze-Effekt vorzeitig.
+  Der Monte-Modus bleibt bis zum erneuten .monte aktiv.
+
+.gib
+  Droppt EIN einzelnes Item aus der gerade ausgewählten Haupthand,
+  wie ein normaler Druck auf Q. Es wird nicht direkt zu xqomenx
+  teleportiert. Während Truhenaktionen, bei geöffneter Truhe, leerer
+  Hand oder im Zuschauermodus wird nichts gedroppt.
+
+.monte
+  Schaltet den Monte-Modus ein und beim nächsten Mal wieder aus.
+  Ohne Zeitlimit bekommt jede normale ausgehende Chatnachricht den
+  Zusatz "yo diggih " am Anfang, auch automatische Antworten der Mod.
+  Beispiel: "Hallo" wird zu "yo diggih Hallo".
+  /Serverbefehle bleiben unverändert. Steuerbefehle von xqomenx und
+  WilderGeists .sitz bleiben ebenfalls unverändert erkennbar.
+
+.RR
+  Öffnet Rick Astleys Rickroll auf YouTube im Standardbrowser:
+  https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+.Halt Stop
+  Öffnet den Andreas-Clip "HALT STOP, jetzt rede ich" auf YouTube:
+  https://www.youtube.com/watch?v=IraprXR1XqA
+
+Die beiden Videobefehle haben zusammen eine Pause von 30 Sekunden
+zwischen Browseröffnungen. Die Mod öffnet nur diese fest hinterlegten
+YouTube-Adressen. Sie spielt keine lokale Audiodatei ab. YouTube bzw.
+der Browser kann vor dem Abspielen einen Klick oder eine
+Cookie-Bestätigung verlangen.
+
+Bei den Aktionsbefehlen wird ebenfalls "Jawohl, mein Meister …"
+gesendet. Bei ., gilt dessen eigener Antworttext. Im Monte-Modus
+bekommen auch diese Antworten den Zusatz "yo diggih ".
+
+NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
+
+.matrix
+  18 Sekunden Matrix-Zeichenregen und Terminal in Minecraft mit dem
+  Text "xQomenx-Virus übernimmt Windows-PC ...". Die durchlaufenden
+  Dateien und Zahlen sind vollständig erfunden. Am Ende erscheint die
+  Auflösung "Nur ein Prank". Es werden keine echten Windows-Dateien
+  ausgelesen, verändert oder übertragen.
+
+.update
+  Zeigt dieselbe Matrix-Animation und prüft parallel die feste
+  GitHub-Updatequelle. Eine neuere passende Unsortierer-Version wird
+  heruntergeladen, anhand der Prüfsumme geprüft und vorgemerkt.
+  Der eigentliche Austausch erfolgt erst, wenn Minecraft beendet ist.
+  Vor dem nächsten Spielstart kurz zwei bis drei Sekunden warten.
+  Die alte Mod wird außerhalb des mods-Ordners gesichert.
+
+  Wichtig: Eine Version mit diesem Updater muss zuerst EINMAL normal
+  installiert werden. Die alten Versionen bis 1.1.1 können sich nicht
+  nachträglich selbst um diese Funktion erweitern. Danach genügt
+  xqomenx' .update; die Mod-Nutzer müssen keine JAR mehr austauschen.
+
+.Mirror
+  Mischt für 60 Sekunden die vier WASD-Richtungen und die Mausachsen.
+  Alle fünf Sekunden entsteht eine neue Zuordnung, die sich von der
+  vorherigen unterscheidet. Die gespeicherten Tasten- und Mauseinstellungen
+  werden dabei nicht verändert.
+
+.Meister
+  Zeigt 20 Sekunden einen Bossbalken "xQomenx - dein Meister" an.
+  Es erscheint kein echter Gegner. Der Befehl heißt .Meister, nicht .boss.
+
+.Twist
+  Mischt nur die neun Hotbar-Plätze 1 bis 9 zufällig. Stapelgrößen,
+  übriges Inventar, Rüstung und Truhen bleiben unverändert.
+
+.orgasm
+  Lässt den Mod-Nutzer zwei Minuten wiederholt springen und jeweils
+  in der Luft ducken. Auf dem Boden wird das Ducken wieder freigegeben,
+  damit der nächste Sprung normal ausgelöst werden kann.
+
+.hangover
+  Zeigt für 60 Sekunden die Sichtmaske eines aufgesetzten Kürbisses.
+  Ein Kürbis im Inventar ist nicht nötig. Helm, Inventar und Ausrüstung
+  werden nicht verändert.
+
+.run
+  Lässt den Mod-Nutzer 60 Sekunden automatisch vorwärtslaufen.
+  Die Blickrichtung kann weiter mit der Maus geändert werden.
+  Normale Spielregeln für Sprinten, Hunger und Kollisionen gelten weiter.
+
+EFFEKTE BEENDEN / EINSTELLUNGEN
+
+F8 ist keine Abbruchtaste mehr. Die Effekte enden nach ihrer jeweiligen
+Dauer. xqomenx kann mit .frei Bewegungs- und visuelle Effekte vorzeitig
+beenden. Der Monte-Modus wird separat mit .monte ausgeschaltet.
+
+Bewegungsmodi ersetzen einander: Ein .run nach .Mirror startet den
+Vorwärts-Modus und beendet die vertauschte Steuerung. Visuelle Effekte
+wie Kürbis und Matrix können gleichzeitig mit einem Bewegungsmodus
+laufen. Beim Tod enden Bewegungseffekte; beim Verlassen des Servers
+werden alle Effekte zurückgesetzt. Normale Spielmenüs bleiben erreichbar.
+
+In config/unsortierer.json lassen sich YouTube-Öffnungen mit
+"youtubeOeffnen": false und automatische Downloads mit
+"updatesErlaubt": false lokal abschalten. Danach Minecraft neu starten.
+Beide Optionen sind standardmäßig eingeschaltet.
+
+GITHUB UND KÜNFTIGE UPDATES
+
+Projekt: https://github.com/AdminStayContact/unsortierer
+Downloads: https://github.com/AdminStayContact/unsortierer/releases
+Updatekanal:
+https://raw.githubusercontent.com/AdminStayContact/unsortierer/updates/latest.json
+
+Änderungen am Mod-Code auf dem main-Zweig starten automatisch den
+Build und die Tests. Nur bei erfolgreicher Prüfung wird ein neuer
+Download samt Prüfsumme veröffentlicht und der Updatekanal aktualisiert.
+Die Versionsnummer erhält dabei eine fortlaufende Build-Nummer.
+.update installiert nur neuere passende Versionen dieser einen Mod;
+Minecraft, Fabric Loader und andere Mods werden nicht ausgetauscht.
+
+Die Chatsteuerung wertet reguläre Spieler-Chatnachrichten mit
+Absenderprofil aus. Serverplugins, die Chat ausschließlich in
+Systemnachrichten umwandeln, liefern diesen Absender nicht und werden
+für Fernbefehle deshalb nicht ausgewertet.
+
+PRÜFUNG DIESER VERSION
+
+Automatisierte Prüfungen testen:
+- allgemeine Punkt-Antwort und sämtliche explizit besprochenen Befehle;
+- vollständige Rechte für xqomenx und nur .sitz für WilderGeist;
+- 60-Sekunden-Timer, frühzeitiges Freigeben und Monte-Umschalten;
+- Chat-Präfix ohne Beschädigung von Server-/Steuerbefehlen;
+- normale Vanilla-Inventarklicks für kleine und große Truhen,
+  Spielerinventar und Shulkerkisten, ohne spezielle Serverpakete;
+- Cursor ohne Restitem an jeder Abbruchgrenze, erhaltene Mengen,
+  Item-Namen, Haltbarkeit, gefüllte Bündel und Shulker-Inhalte;
+- 10.000 zufällige Inventare im bisherigen Chaos-Algorithmus;
+- die fertige JAR durch den echten Fabric-Client-Lader, alle Mixin-
+  Zielklassen sowie die tatsächliche Tastensperre und Freigabe.
+
+Ein vollständiger Spieltest mit mehreren angemeldeten Spielern in
+eurem konkreten Modpaket wurde hier nicht durchgeführt.
+
+QUELLCODE UND LIZENZEN
+
+Das separate Quellcode-ZIP enthält Projekt, Tests und Gradle Wrapper.
+Mit JDK 25 bauen: ./gradlew build (Windows: gradlew.bat build).
+Die installierbare Datei liegt danach in build/libs/unsortierer-<Version>.jar.
+Die Datei mit -sources im Namen ist nicht die installierbare Mod.
+
+Unsortierer: MIT-Lizenz, siehe LICENSE_unsortierer.txt.
+Fabric API im Paket: unveränderte Version 0.166.2+26.3, Apache License 2.0.
+Die Fabric-API-Lizenz liegt im Ordner Lizenzen und in deren JAR.
+Minecraft und Fabric Loader sind nicht Teil dieses Pakets.

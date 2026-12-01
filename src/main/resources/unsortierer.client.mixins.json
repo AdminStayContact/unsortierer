@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "de.qomen.unsortierer.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ContainerScreenAccessor", "ContainerInteractionMixin", "KeyboardInputMixin", "KeyMappingMixin", "MouseHandlerMixin"],
+  "injectors": {"defaultRequire": 1}
+}

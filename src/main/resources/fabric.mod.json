@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "unsortierer",
+  "version": "${version}",
+  "name": "Unsortierer",
+  "description": "Ein Knopfdruck, absolutes Chaos: Truhen und Inventar mischen und Stapel zufällig aufteilen.",
+  "authors": ["Qomen"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["de.qomen.unsortierer.UnsortiererMod"],
+    "client": ["de.qomen.unsortierer.client.UnsortiererClient"]
+  },
+  "mixins": [{"config": "unsortierer.client.mixins.json", "environment": "client"}],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.2"
+  }
+}

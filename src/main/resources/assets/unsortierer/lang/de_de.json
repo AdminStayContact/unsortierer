@@ -1,0 +1,17 @@
+{
+  "unsortierer.button.storage": "Truhe: Chaos",
+  "unsortierer.button.inventory": "Inventar: Chaos",
+  "unsortierer.button.storage.short": "T!",
+  "unsortierer.button.inventory.short": "I!",
+  "unsortierer.tooltip.storage": "Truheninhalt komplett mischen und Stapel zufällig auf freie Plätze aufteilen.",
+  "unsortierer.tooltip.inventory": "Inventar und Schnellzugriffsleiste komplett mischen und Stapel aufteilen. Rüstung und Nebenhand bleiben unverändert.",
+  "unsortierer.tooltip.unavailable": "Öffne eine Truhe oder dein normales Spielerinventar, um Chaos zu machen.",
+  "unsortierer.message.cursor": "Lege zuerst den Gegenstand an deinem Mauszeiger ab.",
+  "unsortierer.message.changed": "Der Inhalt hat sich gerade geändert. Bitte noch einmal klicken.",
+  "unsortierer.message.working": "Chaos läuft … Die Truhe geöffnet lassen. Esc schließt die Oberfläche.",
+  "unsortierer.message.interrupted": "Chaos angehalten: Der Inhalt wurde verändert oder der Server hat einen Klick abgelehnt.",
+  "unsortierer.message.done": "Chaos fertig!",
+  "unsortierer.message.nothing": "Hier gibt es gerade nichts zu mischen.",
+  "unsortierer.message.restricted": "Diese Plätze erlauben keine freie Verteilung.",
+  "unsortierer.message.frozen": "Während Freeze sind die Chaos-Buttons gesperrt."
+}
