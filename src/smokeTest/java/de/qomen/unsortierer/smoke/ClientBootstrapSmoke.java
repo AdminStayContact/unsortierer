@@ -36,6 +36,14 @@ public final class ClientBootstrapSmoke {
             Class.forName(target, false, game);
         }
         verifyKeyControl(game);
+        Class<?> livingState = Class.forName("net.minecraft.client.renderer.entity.state.LivingEntityRenderState", true, game);
+        Class<?> tripState = Class.forName("de.qomen.unsortierer.client.TripState", true, game);
+        if (!tripState.isAssignableFrom(livingState)) throw new AssertionError("Trip state mixin missing");
+        Object state = livingState.getConstructor().newInstance();
+        tripState.getMethod("unsortierer$setMob", boolean.class).invoke(state, true);
+        if (!Boolean.TRUE.equals(tripState.getMethod("unsortierer$isMob").invoke(state))) throw new AssertionError("Trip marker failed");
+        Class.forName("net.minecraft.client.renderer.entity.LivingEntityRenderer", false, game);
+        TripRenderSmoke.verify(game);
         System.out.println("UNSORTIERER_CLIENT_SMOKE_OK: packaged JAR, entrypoints, all mixin targets and actual key interception");
     }
 

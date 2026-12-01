@@ -12,8 +12,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class NewEffectsTest {
     @Test
     void allNewCommandsAreOwnerOnlyAndMeisterUsesTheRequestedName() {
-        String[] commands = {".matrix", ".update", ".Mirror", ".Meister", ".Twist", ".orgasm", ".hangover", ".run"};
-        ChatCommands.Action[] actions = {MATRIX, UPDATE, MIRROR, MEISTER, TWIST, BOUNCE, HANGOVER, RUN};
+        String[] commands = {".matrix", ".update", ".Mirror", ".Meister", ".Twist", ".orgasm", ".hangover", ".run", ".trip"};
+        ChatCommands.Action[] actions = {MATRIX, UPDATE, MIRROR, MEISTER, TWIST, BOUNCE, HANGOVER, RUN, TRIP};
         for (int i = 0; i < commands.length; i++) {
             assertEquals(actions[i], new ChatCommands().receive("xqomenx", commands[i], 0).action());
             assertEquals(NONE, new ChatCommands().receive("WilderGeist", commands[i], 0).action());
@@ -99,19 +99,23 @@ class NewEffectsTest {
         effects.startMatrix(0, 4, true);
         effects.startMaster(0);
         effects.startPumpkin(0);
+        effects.startTrip(0);
         assertTrue(effects.matrix(17_999));
         assertFalse(effects.matrix(18_000));
         assertTrue(effects.master(19_999));
         assertFalse(effects.master(20_000));
         assertTrue(effects.pumpkin(59_999));
         assertFalse(effects.pumpkin(60_000));
+        assertFalse(effects.trip(60_000));
         effects.startMatrix(70_000, 1, false);
         effects.startMaster(70_000);
         effects.startPumpkin(70_000);
+        effects.startTrip(70_000);
         effects.stop();
         assertFalse(effects.matrix(70_001));
         assertFalse(effects.master(70_001));
         assertFalse(effects.pumpkin(70_001));
+        assertFalse(effects.trip(70_001));
     }
 
     @Test

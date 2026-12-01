@@ -180,6 +180,13 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   Die Blickrichtung kann weiter mit der Maus geändert werden.
   Normale Spielregeln für Sprinten, Hunger und Kollisionen gelten weiter.
 
+.trip
+  Setzt Monstern, Tieren und Villagern für 60 Sekunden visuell
+  Drachenköpfe auf. Auch Mobs ohne normalen Kopfplatz bekommen die
+  Darstellung oberhalb ihres Körpers. Nur die Person mit der Mod sieht
+  diesen Effekt; die echte Ausrüstung der Mobs wird nicht verändert.
+  Unsichtbare Mobs werden dadurch nicht sichtbar gemacht.
+
 EFFEKTE BEENDEN / EINSTELLUNGEN
 
 F8 ist keine Abbruchtaste mehr. Die Effekte enden nach ihrer jeweiligen

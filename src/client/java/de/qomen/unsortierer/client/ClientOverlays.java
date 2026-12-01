@@ -22,6 +22,8 @@ public final class ClientOverlays {
     }
     public static void matrix(boolean updating) { EFFECTS.startMatrix(ClientPranks.now(), ThreadLocalRandom.current().nextLong(), updating); }
     public static void master() { EFFECTS.startMaster(ClientPranks.now()); }
+    public static void trip() { EFFECTS.startTrip(ClientPranks.now()); }
+    public static boolean tripActive() { return EFFECTS.trip(ClientPranks.now()); }
     public static void pumpkin() {
         var equippable = new ItemStack(Items.CARVED_PUMPKIN).get(DataComponents.EQUIPPABLE);
         if (equippable != null) equippable.cameraOverlay().ifPresent(id ->

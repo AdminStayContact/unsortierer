@@ -15,7 +15,7 @@ public final class ChatCommands {
     public static final String PREFIX = "yo diggih ";
     public static final long EFFECT_MILLIS = 60_000;
     public enum Action { NONE, SAY, DENIAL, SIT, CROUCH, GIVE, RICKROLL, HALT_STOP, FREEZE, FREE, MONTE,
-        MATRIX, UPDATE, MIRROR, MEISTER, TWIST, BOUNCE, HANGOVER, RUN }
+        MATRIX, UPDATE, MIRROR, MEISTER, TWIST, BOUNCE, HANGOVER, RUN, TRIP }
     public enum Movement { NORMAL, SITTING, CROUCHING, FROZEN, MIRRORED, BOUNCING, RUNNING }
     public record Decision(Action action, String reply) {
         public static final Decision NONE = new Decision(Action.NONE, "");
@@ -59,6 +59,7 @@ public final class ChatCommands {
             case "orgasm" -> Action.BOUNCE;
             case "hangover" -> Action.HANGOVER;
             case "run" -> Action.RUN;
+            case "trip" -> Action.TRIP;
             default -> Action.SAY;
         };
         long cooldown = switch (action) {

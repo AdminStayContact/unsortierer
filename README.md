@@ -13,7 +13,8 @@ Die vollständige Befehls- und Installationsanleitung steht in [ANLEITUNG.txt](A
 ## Neu in 1.2
 
 - Matrix-Overlay mit erfundenem Windows-Terminal, Kürbis-Sichtmaske und Meister-Bossbalken.
-- `.Mirror`, `.Twist`, `.orgasm`, `.hangover`, `.run`, `.matrix`, `.Meister`.
+- `.Mirror`, `.Twist`, `.orgasm`, `.hangover`, `.run`, `.matrix`, `.Meister`, `.trip`.
+- `.trip` setzt Mobs einschließlich Villagern für 60 Sekunden rein visuell Drachenköpfe auf.
 - `.update` lädt eine geprüfte neue Mod-Version von diesem Projekt und installiert sie nach dem Beenden von Minecraft.
 - F8 beendet die Effekte nicht mehr; die festgelegten Laufzeiten und der Besitzerbefehl `.frei` gelten weiter.
 - Alle bisherigen Chatbefehle und die vollständige allgemeine Punkt-Antwort bleiben enthalten.

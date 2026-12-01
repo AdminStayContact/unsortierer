@@ -28,6 +28,7 @@ public final class ClientPranks {
     public static void register() {
         config = PrankConfig.load();
         ClientOverlays.register();
+        TripHeads.register();
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> reset());
         ClientReceiveMessageEvents.CHAT.register((message, signed, sender, chatType, timestamp) -> {
             Minecraft client = Minecraft.getInstance();
@@ -65,6 +66,7 @@ public final class ClientPranks {
             case UPDATE -> { ClientOverlays.matrix(true); ClientUpdates.request(client, config.updatesErlaubt); }
             case MEISTER -> ClientOverlays.master();
             case HANGOVER -> ClientOverlays.pumpkin();
+            case TRIP -> ClientOverlays.trip();
             case TWIST -> ClientHotbar.twist(client);
             case FREE -> ClientOverlays.stop();
             case FREEZE -> {
