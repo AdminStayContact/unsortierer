@@ -37,7 +37,11 @@ public final class ClientPranks {
             var decision = COMMANDS.receive(sender.name(), signed.signedContent(), now());
             if (decision.action() == ChatCommands.Action.NONE) return;
             execute(client, decision.action());
-            client.getConnection().sendChat(decision.reply());
+            String reply = decision.action() == ChatCommands.Action.CORDS
+                    ? ChatCommands.coordinatesReply(client.player.getBlockX(), client.player.getBlockY(), client.player.getBlockZ(),
+                            client.player.level().dimension().identifier().toString())
+                    : decision.reply();
+            client.getConnection().sendChat(reply);
         });
         ClientSendMessageEvents.MODIFY_CHAT.register(message -> {
             Minecraft client = Minecraft.getInstance();
@@ -126,9 +130,13 @@ public final class ClientPranks {
     }
 
     public static Boolean keyOverride(String key) {
-        if (movement() == ChatCommands.Movement.BOUNCING && key.equals("key.sneak")) {
+        if (movement() == ChatCommands.Movement.BOUNCING && (key.equals("key.sneak") || key.equals("key.jump"))) {
             Minecraft client = Minecraft.getInstance();
-            return client != null && client.player != null && !client.player.onGround();
+            boolean onGround = client == null || client.player == null || client.player.onGround();
+            boolean flying = client != null && client.player != null && client.player.getAbilities().flying;
+            long now = now();
+            return key.equals("key.jump") ? MovementRules.bounceJump(flying, now)
+                    : MovementRules.bounceSneak(onGround, flying, now);
         }
         return MovementRules.keyOverride(key, movement());
     }

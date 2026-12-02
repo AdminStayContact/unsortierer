@@ -19,7 +19,8 @@ public abstract class KeyboardInputMixin extends ClientInput {
         var state = ClientPranks.movement();
         Minecraft client = Minecraft.getInstance();
         boolean onGround = client == null || client.player == null || client.player.onGround();
-        keyPresses = MovementRules.apply(keyPresses, state, onGround);
+        boolean flying = client != null && client.player != null && client.player.getAbilities().flying;
+        keyPresses = MovementRules.apply(keyPresses, state, onGround, flying, ClientPranks.now());
         var mapping = ClientPranks.mirrorMapping();
         if (mapping != null) keyPresses = mapping.apply(keyPresses);
         if (state == ChatCommands.Movement.MIRRORED || state == ChatCommands.Movement.RUNNING) {

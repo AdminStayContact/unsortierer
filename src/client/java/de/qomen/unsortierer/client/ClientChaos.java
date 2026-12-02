@@ -49,7 +49,7 @@ public final class ClientChaos {
     /** A chat-triggered permutation also works with no inventory screen open. */
     public static void startInventoryTwist(Minecraft client) {
         if (run != null || client.player == null || client.gameMode == null || client.player.isSpectator()
-                || !client.player.isAlive() || client.player.isCreative() || ClientPranks.frozen()) return;
+                || !client.player.isAlive() || ClientPranks.frozen()) return;
         var menu = client.player.containerMenu;
         if (!UnsortiererMod.supports(menu) || !menu.getCarried().isEmpty()) return;
         List<Slot> slots = UnsortiererMod.selectSlots(menu, client.player.getInventory(), ChaosPayload.INVENTORY);

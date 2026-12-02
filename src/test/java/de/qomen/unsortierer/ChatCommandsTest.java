@@ -140,4 +140,32 @@ class ChatCommandsTest {
         assertEquals(NORMAL, session.movement(5_006));
         assertEquals(RICKROLL, session.receive("xqomenx", ".RR", 5_006).action());
     }
+
+    @Test
+    void cordsHasItsOwnCooldownAndWorksWhileOtherEffectsAreActive() {
+        var session = new ChatCommands();
+        session.receive("xqomenx", ".freeze", 0);
+        assertEquals(CORDS, session.receive("XQOMENX", ". CORDS", 1).action());
+        assertEquals(FROZEN, session.movement(1));
+        assertEquals(SAY, session.receive("xqomenx", ".hallo", 2).action());
+        assertEquals(NONE, session.receive("xqomenx", ".cords", 5_000).action());
+        assertEquals(CORDS, session.receive("xqomenx", ".cords", 5_001).action());
+        session.reset();
+        assertEquals(CORDS, session.receive("xqomenx", ".cords", 5_002).action());
+    }
+
+    @Test
+    void coordinatesIncludeExactBlockCoordinatesAndTheirCurrentDimension() {
+        assertEquals(ChatCommands.ACK + " Meine Koordinaten: X: -123, Y: 64, Z: 987 (Oberwelt)",
+                ChatCommands.coordinatesReply(-123, 64, 987, "minecraft:overworld"));
+        assertEquals(ChatCommands.ACK + " Meine Koordinaten: X: 0, Y: -42, Z: -1 (Nether)",
+                ChatCommands.coordinatesReply(0, -42, -1, "minecraft:the_nether"));
+        assertTrue(ChatCommands.coordinatesReply(1, 2, 3, "minecraft:the_end").endsWith("(End)"));
+        assertTrue(ChatCommands.coordinatesReply(1, 2, 3, "example:moon").endsWith("(example:moon)"));
+        var session = new ChatCommands();
+        session.receive("xqomenx", ".monte", 0);
+        String reply = ChatCommands.coordinatesReply(-123, 64, 987, "minecraft:overworld");
+        assertEquals("yo diggih " + reply, session.outgoing(reply, "Steve"));
+        assertEquals(".cords", session.outgoing(".cords", "xqomenx"));
+    }
 }

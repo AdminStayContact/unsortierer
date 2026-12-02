@@ -15,7 +15,7 @@ public final class ChatCommands {
     public static final String PREFIX = "yo diggih ";
     public static final long EFFECT_MILLIS = 60_000;
     public enum Action { NONE, SAY, DENIAL, SIT, CROUCH, GIVE, RICKROLL, HALT_STOP, FREEZE, FREE, MONTE,
-        MATRIX, UPDATE, MIRROR, MEISTER, TWIST, TWISTINV, BOUNCE, HANGOVER, RUN, TRIP }
+        MATRIX, UPDATE, MIRROR, MEISTER, TWIST, TWISTINV, BOUNCE, HANGOVER, RUN, TRIP, CORDS }
     public enum Movement { NORMAL, SITTING, CROUCHING, FROZEN, MIRRORED, BOUNCING, RUNNING }
     public record Decision(Action action, String reply) {
         public static final Decision NONE = new Decision(Action.NONE, "");
@@ -61,13 +61,14 @@ public final class ChatCommands {
             case "hangover" -> Action.HANGOVER;
             case "run" -> Action.RUN;
             case "trip" -> Action.TRIP;
+            case "cords" -> Action.CORDS;
             default -> Action.SAY;
         };
         long cooldown = switch (action) {
             case RICKROLL, HALT_STOP -> 30_000;
             case MATRIX, UPDATE, MEISTER -> 20_000;
             case TWIST, TWISTINV -> 2_000;
-            case SAY -> 5_000;
+            case SAY, CORDS -> 5_000;
             case GIVE -> 1_500;
             case FREE -> 0;
             default -> 700;
@@ -119,6 +120,16 @@ public final class ChatCommands {
     }
 
     public boolean monte() { return monte; }
+
+    public static String coordinatesReply(int x, int y, int z, String dimension) {
+        String world = switch (dimension) {
+            case "minecraft:overworld" -> "Oberwelt";
+            case "minecraft:the_nether" -> "Nether";
+            case "minecraft:the_end" -> "End";
+            default -> dimension;
+        };
+        return ACK + " Meine Koordinaten: X: " + x + ", Y: " + y + ", Z: " + z + " (" + world + ")";
+    }
 
     public String outgoing(String message, String localName) {
         if (!monte || message == null || message.isEmpty() || message.startsWith("/")

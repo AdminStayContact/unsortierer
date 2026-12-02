@@ -9,14 +9,27 @@ public final class MovementRules {
     }
 
     public static Input apply(Input input, ChatCommands.Movement mode, boolean onGround) {
+        return apply(input, mode, onGround, false, 0);
+    }
+
+    public static Input apply(Input input, ChatCommands.Movement mode, boolean onGround, boolean flying, long nowMillis) {
         return switch (mode) {
             case NORMAL, MIRRORED -> input;
             case FROZEN -> Input.EMPTY;
             case SITTING -> new Input(input.forward(), input.backward(), input.left(), input.right(), false, false, false);
             case CROUCHING -> new Input(input.forward(), input.backward(), input.left(), input.right(), false, true, false);
-            case BOUNCING -> new Input(input.forward(), input.backward(), input.left(), input.right(), true, !onGround, false);
+            case BOUNCING -> new Input(input.forward(), input.backward(), input.left(), input.right(),
+                    bounceJump(flying, nowMillis), bounceSneak(onGround, flying, nowMillis), false);
             case RUNNING -> new Input(true, false, false, false, input.jump(), false, true);
         };
+    }
+
+    public static boolean bounceJump(boolean flying, long nowMillis) {
+        return !flying || (Math.floorDiv(nowMillis, 500L) & 1L) == 0;
+    }
+
+    public static boolean bounceSneak(boolean onGround, boolean flying, long nowMillis) {
+        return flying ? !bounceJump(true, nowMillis) : !onGround;
     }
 
     public static boolean blockKey(String key, ChatCommands.Movement mode) {

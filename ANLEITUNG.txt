@@ -131,6 +131,16 @@ bekommen auch diese Antworten den Zusatz "yo diggih ".
 
 NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
 
+.cords
+  Die Person mit der Mod schreibt ihre aktuellen Blockkoordinaten X,
+  Y und Z sowie die Dimension öffentlich unter ihrem eigenen Namen
+  in den Serverchat. Beispiel:
+  Jawohl, mein Meister … Meine Koordinaten: X: -123, Y: 64, Z: 987 (Oberwelt)
+  Im Nether und End wird die entsprechende Dimension angegeben.
+  Es wird eine einzelne Nachricht gesendet; im Monte-Modus kommt
+  wie gewohnt "yo diggih " davor. Zwischen Abfragen liegen mindestens
+  fünf Sekunden. Nur xqomenx darf diesen Befehl auslösen.
+
 .matrix
   18 Sekunden Matrix-Zeichenregen und Terminal in Minecraft mit dem
   Text "xQomenx-Virus übernimmt Windows-PC ...". Die durchlaufenden
@@ -183,6 +193,8 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   Lässt den Mod-Nutzer zwei Minuten wiederholt springen und jeweils
   in der Luft ducken. Auf dem Boden wird das Ducken wieder freigegeben,
   damit der nächste Sprung normal ausgelöst werden kann.
+  Im Kreativflug wechselt der Effekt alle halbe Sekunde zwischen
+  Steigen und Sinken, damit sich die beiden Eingaben nicht aufheben.
 
 .hangover
   Zeigt für 60 Sekunden die Sichtmaske eines aufgesetzten Kürbisses.
@@ -202,6 +214,18 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   Unsichtbare Mobs werden dadurch nicht sichtbar gemacht.
 
 EFFEKTE BEENDEN / EINSTELLUNGEN
+
+Die Client-Befehle lassen sich auch beim Springen, Fallen sowie im
+Elytra- und Kreativflug auslösen. .cords meldet die aktuelle Position
+in der Luft. .Twist und .Twistinv benötigen keinen Bodenkontakt;
+.Twistinv funktioniert im Kreativmodus bei geschlossenem Kreativ-Menü
+und in normalen Truhen. Der Kreativ-Gegenstandskatalog wird nicht gemischt.
+
+Im Flug wirken die Bewegungsbefehle auf die normalen Flugeingaben:
+.run steuert vorwärts, .komm hält Schleichen/Sinken, .freeze blockiert
+Eingaben. Schwerkraft, Elytra-Gleiten und vorhandene Geschwindigkeit
+bleiben den normalen Spielregeln unterworfen. .sitz sendet weiterhin
+/sit; ob dies in der Luft erlaubt ist, entscheidet das Serverplugin.
 
 F8 ist keine Abbruchtaste mehr. Die Effekte enden nach ihrer jeweiligen
 Dauer. xqomenx kann mit .frei Bewegungs- und visuelle Effekte vorzeitig
