@@ -15,6 +15,7 @@ Die vollständige Befehls- und Installationsanleitung steht in [ANLEITUNG.txt](A
 - `.update` kann nach der geprüften Installation Minecraft neu starten und einmal zum bisherigen Server zurückkehren. Unterstützt Modrinth und direkte Fabric-Starts; die erste Installation von 1.3 benötigt noch einen manuellen Neustart.
 - `.RRmeme`, `.RR meme` und `.RR` zeigen das ausgewählte GIF eine Minute lang über der ganzen Minecraft-Spielansicht, mit einem eigenen lokalen Notenblock-Jingle.
 - Die Originalmelodie des Rick-Astley-Songs ist nicht enthalten; das GIF hat eine separate Quellenangabe unter `assets/unsortierer/RR_QUELLE.txt`.
+- Geschützte Modrinth-Starts, unbekannte Launcher und zu lange Windows-Startbefehle bleiben beim manuellen Neustart. Das laufende Spiel wird dafür nicht automatisch geschlossen.
 
 ## Enthalten aus 1.2
 

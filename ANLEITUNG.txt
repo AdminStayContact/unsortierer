@@ -179,6 +179,11 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   zwei bis drei Sekunden warten und neu starten. Ein Verbindungswechsel
   während Download/Countdown sagt den automatischen Neustart ab.
   Die alte Mod wird außerhalb des mods-Ordners gesichert.
+  Geschützte Modrinth-Starts (INSIDE_MODRINTH_SANDBOX) werden nicht
+  direkt neu gestartet, weil deren Anmeldung an die Launcher-Sitzung
+  gebunden ist. Auch zu lange Windows-Startbefehle bleiben beim
+  manuellen Neustart. Das laufende Spiel wird in diesen Fällen nicht
+  automatisch geschlossen.
 
   Beim ersten Wechsel von 1.2 auf 1.3 muss Minecraft noch EINMAL wie
   bisher manuell geschlossen und gestartet werden: Der alte Updater

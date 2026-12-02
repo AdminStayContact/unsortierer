@@ -27,6 +27,9 @@ final class ClientRestart {
     static RestartCommand capture() throws Exception {
         var loader = FabricLoader.getInstance();
         if (loader.isDevelopmentEnvironment()) throw new IOException("Entwicklungsstart");
+        if ("1".equals(System.getenv("INSIDE_MODRINTH_SANDBOX"))) {
+            throw new IOException("Geschützter Modrinth-Start benötigt den Launcher");
+        }
         String launch = System.getProperty("sun.java.command", "");
         if (!launch.startsWith("net.fabricmc.loader.") && !launch.startsWith("com.modrinth.theseus.MinecraftLaunch")) {
             throw new IOException("Dieser Launcher benötigt einen manuellen Neustart");
@@ -42,8 +45,14 @@ final class ClientRestart {
         String classPath = java.util.Arrays.stream(System.getProperty("java.class.path").split(java.io.File.pathSeparator))
                 .filter(p -> !oldModPaths.contains(cwd.resolve(p).toAbsolutePath().normalize()))
                 .collect(java.util.stream.Collectors.joining(java.io.File.pathSeparator));
-        return RestartCommand.fabric(javaExecutable, cwd, ManagementFactory.getRuntimeMXBean().getInputArguments(),
+        RestartCommand command = RestartCommand.fabric(javaExecutable, cwd, ManagementFactory.getRuntimeMXBean().getInputArguments(),
                 classPath, paths, loader.getLaunchArguments(false));
+        if (System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")
+                && command.command().stream().mapToLong(s -> s.length() + 3L
+                        + s.chars().filter(c -> c == '\\' || c == '"').count()).sum() > 30_000) {
+            throw new IOException("Dieser Windows-Start benötigt eine Launcher-Argumentdatei");
+        }
+        return command;
     }
     static void arm(Minecraft client, Path job, Object originalConnection) {
         if (client.getConnection() != originalConnection) {
