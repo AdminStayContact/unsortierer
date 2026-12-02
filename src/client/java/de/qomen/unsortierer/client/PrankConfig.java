@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 final class PrankConfig {
     boolean youtubeOeffnen = true;
     boolean updatesErlaubt = true;
+    boolean automatischerNeustart = true;
     static PrankConfig load() {
         Path file = FabricLoader.getInstance().getConfigDir().resolve("unsortierer.json");
         var gson = new GsonBuilder().setPrettyPrinting().create();
@@ -27,6 +28,7 @@ final class PrankConfig {
             LoggerFactory.getLogger("unsortierer").warn("Unsortierer-Einstellungen konnten nicht geladen werden", error);
             PrankConfig config = new PrankConfig();
             config.youtubeOeffnen = false;
+            config.automatischerNeustart = false;
             return config;
         }
     }

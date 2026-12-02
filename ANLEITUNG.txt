@@ -1,4 +1,4 @@
-UNSORTIERER 1.2 – FABRIC FÜR MINECRAFT JAVA 26.3
+UNSORTIERER 1.3 – FABRIC FÜR MINECRAFT JAVA 26.3
 ================================================
 
 INSTALLATION / UPDATE
@@ -111,19 +111,23 @@ BEFEHLSLISTE
   /Serverbefehle bleiben unverändert. Steuerbefehle von xqomenx und
   WilderGeists .sitz bleiben ebenfalls unverändert erkennbar.
 
-.RR
-  Öffnet Rick Astleys Rickroll auf YouTube im Standardbrowser:
-  https://www.youtube.com/watch?v=dQw4w9WgXcQ
+.RRmeme (auch .RR meme oder .RR)
+  Zeigt das vom Nutzer gewählte GIPHY-Rickroll-GIF für 60 Sekunden
+  über die ganze Minecraft-Spielansicht. Ein eigener Notenblock-Jingle
+  mit Harfe, Bass und Snare läuft gleichzeitig lokal; echte Notenblöcke
+  müssen nicht in der Nähe sein. Dies ist eine eigene Meme-Melodie,
+  nicht die vollständige Melodie von Never Gonna Give You Up.
+  Es wird kein Browser geöffnet. Das GIF liegt bereits in der Mod.
+  Quelle: https://giphy.com/gifs/rickroll-rick-roll-romuloroyo-UoTiYh27n5nnmVjAi6
+  Zwischen Starts liegen mindestens 60 Sekunden. .frei und das
+  Verlassen des Servers beenden Bild und die eigenen Sounds.
 
 .Halt Stop
   Öffnet den Andreas-Clip "HALT STOP, jetzt rede ich" auf YouTube:
   https://www.youtube.com/watch?v=IraprXR1XqA
-
-Die beiden Videobefehle haben zusammen eine Pause von 30 Sekunden
-zwischen Browseröffnungen. Die Mod öffnet nur diese fest hinterlegten
-YouTube-Adressen. Sie spielt keine lokale Audiodatei ab. YouTube bzw.
-der Browser kann vor dem Abspielen einen Klick oder eine
-Cookie-Bestätigung verlangen.
+  Zwischen Browseröffnungen liegen mindestens 30 Sekunden. Der Browser
+  bzw. YouTube kann vor dem Abspielen einen Klick oder eine
+  Cookie-Bestätigung verlangen.
 
 Bei den Aktionsbefehlen wird ebenfalls "Jawohl, mein Meister …"
 gesendet. Bei ., gilt dessen eigener Antworttext. Im Monte-Modus
@@ -149,17 +153,37 @@ NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
   ausgelesen, verändert oder übertragen.
 
 .update
-  Zeigt dieselbe Matrix-Animation und prüft parallel die feste
-  GitHub-Updatequelle. Eine neuere passende Unsortierer-Version wird
-  heruntergeladen, anhand der Prüfsumme geprüft und vorgemerkt.
-  Der eigentliche Austausch erfolgt erst, wenn Minecraft beendet ist.
-  Vor dem nächsten Spielstart kurz zwei bis drei Sekunden warten.
+  Zeigt die Matrix-Animation und prüft parallel die feste GitHub-Quelle.
+  Eine neuere passende Unsortierer-Version wird heruntergeladen und
+  anhand der Prüfsumme geprüft. Ab Version 1.3 erfolgt bei unterstütztem
+  Modrinth- oder direktem Fabric-Start eine Ankündigung von fünf Sekunden.
+  Danach beendet sich Minecraft regulär. Erst nach dem Prozessende wird
+  die Mod ersetzt und Minecraft mit demselben Profil, derselben Java-
+  Laufzeit und den bisherigen Spieleinstellungen neu gestartet.
+
+  Anschließend versucht die Mod EINMAL, wieder dem bisherigen normalen
+  Multiplayer-Server beizutreten. Sie wartet auf den fertigen Titelbildschirm;
+  ein Wiederverbinden-Auftrag gilt höchstens zehn Minuten. Ein nicht
+  erreichbarer oder voller Server wird nicht endlos erneut kontaktiert.
+  Realms werden nicht automatisch wieder betreten. Im Einzelspieler
+  startet Minecraft bis zum Titelbildschirm.
+
+  Die Zugangsdaten werden nur durch eine lokale anonyme Pipe an den
+  Neustart-Helfer übergeben und nicht in Update-Dateien gespeichert.
+  Der Neustart umgeht Modrinths einmalige IPC-Startroutine und startet
+  Fabric direkt. Deshalb kann der Launcher den neuen Spielprozess
+  gegebenenfalls nicht mehr als laufende Instanz anzeigen.
+
+  Bei nicht unterstütztem Startweg oder deaktiviertem Neustart wird
+  weiterhin nur das Update vorbereitet. Dann Minecraft selbst schließen,
+  zwei bis drei Sekunden warten und neu starten. Ein Verbindungswechsel
+  während Download/Countdown sagt den automatischen Neustart ab.
   Die alte Mod wird außerhalb des mods-Ordners gesichert.
 
-  Wichtig: Eine Version mit diesem Updater muss zuerst EINMAL normal
-  installiert werden. Die alten Versionen bis 1.1.1 können sich nicht
-  nachträglich selbst um diese Funktion erweitern. Danach genügt
-  xqomenx' .update; die Mod-Nutzer müssen keine JAR mehr austauschen.
+  Beim ersten Wechsel von 1.2 auf 1.3 muss Minecraft noch EINMAL wie
+  bisher manuell geschlossen und gestartet werden: Der alte Updater
+  kennt den automatischen Neustart noch nicht. Ab dem darauffolgenden
+  Update übernimmt die neue Version den ganzen Ablauf.
 
 .Mirror
   Mischt für 60 Sekunden die vier WASD-Richtungen und die Mausachsen.
@@ -240,7 +264,9 @@ werden alle Effekte zurückgesetzt. Normale Spielmenüs bleiben erreichbar.
 In config/unsortierer.json lassen sich YouTube-Öffnungen mit
 "youtubeOeffnen": false und automatische Downloads mit
 "updatesErlaubt": false lokal abschalten. Danach Minecraft neu starten.
-Beide Optionen sind standardmäßig eingeschaltet.
+Diese Optionen sind standardmäßig eingeschaltet. Mit
+"automatischerNeustart": false bleibt die Installation nach dem Beenden
+aktiv, während Minecraft manuell neu gestartet wird.
 
 GITHUB UND KÜNFTIGE UPDATES
 

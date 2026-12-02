@@ -1,6 +1,8 @@
 package de.qomen.unsortierer.update;
 
 import java.io.IOException;
+import java.io.DataInputStream;
+import java.io.InputStream;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -10,6 +12,8 @@ import java.security.MessageDigest;
 import java.time.Duration;
 import java.util.HexFormat;
 import java.util.Properties;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -20,6 +24,7 @@ public final class UpdateInstaller {
         Path job = Path.of(args[0]).toAbsolutePath().normalize();
         Properties data = read(job);
         validate(job, data);
+        LaunchPlan restart = Boolean.parseBoolean(data.getProperty("restart", "false")) ? readLaunch(System.in) : null;
         Files.writeString(Path.of(job + ".ready"), "ready");
         long pid = Long.parseLong(data.getProperty("pid"));
         long started = Long.parseLong(data.getProperty("processStarted"));
@@ -33,6 +38,57 @@ public final class UpdateInstaller {
         Thread.sleep(800);
         install(job);
         Files.writeString(Path.of(job + ".done"), "Update installiert");
+        if (restart != null && Files.isRegularFile(Path.of(job + ".restart"))
+                && !Files.isSymbolicLink(Path.of(job + ".restart"))
+                && Files.readString(Path.of(job + ".restart")).equals("restart")) {
+            Path root = Path.of(data.getProperty("gameDir")).toRealPath();
+            Path ticket = root.resolve(".unsortierer-updates/reconnect.properties");
+            try {
+                String address = data.getProperty("serverAddress", "");
+                if (!address.isBlank() && address.length() <= 255 && !address.chars().anyMatch(Character::isISOControl)) {
+                    Properties reconnect = new Properties();
+                    reconnect.setProperty("job", job.getFileName().toString());
+                    reconnect.setProperty("version", data.getProperty("newVersion"));
+                    reconnect.setProperty("created", Long.toString(System.currentTimeMillis()));
+                    reconnect.setProperty("address", address);
+                    reconnect.setProperty("name", data.getProperty("serverName", "Server"));
+                    try (var output = Files.newOutputStream(ticket)) { reconnect.store(output, "One connection after mod update"); }
+                }
+                Process game = new ProcessBuilder(restart.command()).directory(restart.directory().toFile())
+                        .redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+                Files.writeString(Path.of(job + ".launched"), Long.toString(game.pid()));
+            } catch (Exception failure) {
+                Files.deleteIfExists(ticket);
+                Files.writeString(Path.of(job + ".restart-failed"), "Update installiert; Minecraft bitte manuell starten.");
+                throw new IOException("Automatischer Minecraft-Neustart fehlgeschlagen");
+            }
+        }
+    }
+
+    public record LaunchPlan(Path directory, List<String> command) {
+        @Override public String toString() { return "LaunchPlan[arguments redacted]"; }
+    }
+    public static LaunchPlan readLaunch(InputStream input) throws Exception {
+        DataInputStream data = new DataInputStream(input);
+        if (data.readInt() != 0x554E5352) throw new IOException("Ungültige Neustartdaten");
+        Path directory = Path.of(data.readUTF()).toRealPath();
+        int count = data.readInt();
+        if (count < 2 || count > 4096) throw new IOException("Ungültige Neustartargumente");
+        List<String> command = new ArrayList<>();
+        long length = 0;
+        for (int i = 0; i < count; i++) {
+            String value = data.readUTF();
+            length += value.length();
+            if (length > 2_000_000 || value.indexOf(0) >= 0) throw new IOException("Neustartargumente zu groß");
+            command.add(value);
+        }
+        Path executable = Path.of(command.getFirst()).toRealPath();
+        Path binaries = Path.of(System.getProperty("java.home"), "bin").toRealPath();
+        if (!executable.getParent().equals(binaries)
+                || !List.of("java", "java.exe", "javaw.exe").contains(executable.getFileName().toString())) {
+            throw new IOException("Neustart benötigt dieselbe Java-Laufzeit");
+        }
+        return new LaunchPlan(directory, List.copyOf(command));
     }
 
     public static void install(Path job) throws Exception {

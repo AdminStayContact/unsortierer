@@ -30,7 +30,7 @@ public final class ClientOverlays {
                 pumpkinTexture = id.withPath(path -> "textures/" + path + ".png"));
         EFFECTS.startPumpkin(ClientPranks.now());
     }
-    public static void stop() { EFFECTS.stop(); }
+    public static void stop() { EFFECTS.stop(); ClientMeme.stop(); }
     private static void render(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.player == null || client.level == null) return;
@@ -47,5 +47,6 @@ public final class ClientOverlays {
         };
         if (EFFECTS.matrix(now)) MatrixRenderer.render(canvas, width, height, EFFECTS.elapsed(now), EFFECTS.seed(), EFFECTS.updating());
         if (EFFECTS.master(now)) MatrixRenderer.master(canvas, width, height);
+        ClientMeme.render(graphics);
     }
 }

@@ -50,6 +50,8 @@ public final class ClientPranks {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             tick(client);
             ClientChaos.tick(client);
+            ClientRestart.tick(client);
+            ClientMeme.tick(client);
         });
     }
 
@@ -64,10 +66,10 @@ public final class ClientPranks {
                     client.gameMode.dropItem(client.player, false);
                 }
             }
-            case RICKROLL -> openVideo(client, "https://www.youtube.com/watch?v=dQw4w9WgXcQ&autoplay=1");
+            case RICKROLL -> ClientMeme.start(client);
             case HALT_STOP -> openVideo(client, "https://www.youtube.com/watch?v=IraprXR1XqA&autoplay=1");
             case MATRIX -> ClientOverlays.matrix(false);
-            case UPDATE -> { ClientOverlays.matrix(true); ClientUpdates.request(client, config.updatesErlaubt); }
+            case UPDATE -> { ClientOverlays.matrix(true); ClientUpdates.request(client, config.updatesErlaubt, config.automatischerNeustart); }
             case MEISTER -> ClientOverlays.master();
             case HANGOVER -> ClientOverlays.pumpkin();
             case TRIP -> ClientOverlays.trip();

@@ -2,6 +2,7 @@ package de.qomen.unsortierer.client;
 
 import de.qomen.unsortierer.update.UpdateDownload;
 import de.qomen.unsortierer.update.UpdateRelease;
+import de.qomen.unsortierer.update.RestartCommand;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,11 +29,15 @@ public final class ClientUpdates {
         return thread;
     });
     private ClientUpdates() { }
-    public static void request(Minecraft client, boolean allowed) {
+    public static void request(Minecraft client, boolean allowed, boolean autoRestart) {
         if (!allowed) { message(client, "Automatische Updates sind in deiner lokalen Einstellung ausgeschaltet."); return; }
         if (prepared) { message(client, "Update ist bereit. Minecraft beenden und danach neu starten."); return; }
         if (!BUSY.compareAndSet(false, true)) { message(client, "Eine Update-Prüfung läuft bereits."); return; }
         message(client, "Neue Unsortierer-Version wird auf GitHub geprüft ...");
+        Object originalConnection = client.getConnection();
+        var server = client.getCurrentServer();
+        String serverAddress = server != null && !server.isRealm() ? server.ip : "";
+        String serverName = server != null ? server.name : "Server";
         EXECUTOR.execute(() -> {
             Path stage = null;
             boolean helperStarted = false;
@@ -85,6 +90,17 @@ public final class ClientUpdates {
                 job.setProperty("sha256", release.sha256());
                 job.setProperty("pid", Long.toString(ProcessHandle.current().pid()));
                 job.setProperty("processStarted", Long.toString(ProcessHandle.current().info().startInstant().orElseThrow().toEpochMilli()));
+                RestartCommand restart = null;
+                if (autoRestart) {
+                    try { restart = ClientRestart.capture(); }
+                    catch (Exception unsupported) { message(client, "Update wird vorbereitet; für diesen Startweg bitte Minecraft selbst neu starten."); }
+                }
+                if (restart != null) {
+                    job.setProperty("restart", "true");
+                    job.setProperty("newVersion", release.version());
+                    job.setProperty("serverAddress", serverAddress);
+                    job.setProperty("serverName", serverName);
+                }
                 Path jobFile = directory.resolve("job-" + UUID.randomUUID() + ".properties");
                 try (var output = Files.newOutputStream(jobFile)) { job.store(output, "Unsortierer update after Minecraft exits"); }
                 String javaName = System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win") ? "javaw.exe" : "java";
@@ -93,11 +109,15 @@ public final class ClientUpdates {
                 Process process = new ProcessBuilder(java.toString(), "-jar", helper.toString(), jobFile.toString())
                         .redirectErrorStream(true).redirectOutput(Path.of(jobFile + ".log").toFile()).start();
                 helperStarted = true;
+                try (var pipe = process.getOutputStream()) {
+                    if (restart != null) restart.writeTo(pipe);
+                }
                 Path ready = Path.of(jobFile + ".ready");
                 for (int attempt = 0; attempt < 100 && !Files.exists(ready) && process.isAlive(); attempt++) Thread.sleep(50);
                 if (!Files.exists(ready) || !process.isAlive()) throw new IOException("Update-Helfer konnte nicht starten");
                 prepared = true;
-                message(client, "Update " + release.version() + " geprüft und bereit. Nach dem Beenden von Minecraft wird es automatisch installiert.");
+                if (restart != null) client.execute(() -> ClientRestart.arm(client, jobFile, originalConnection));
+                else message(client, "Update " + release.version() + " geprüft und bereit. Nach dem Beenden von Minecraft wird es automatisch installiert.");
             } catch (Exception error) {
                 LoggerFactory.getLogger("unsortierer").warn("Automatisches Update fehlgeschlagen", error);
                 message(client, "Update nicht installiert: " + error.getMessage());

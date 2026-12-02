@@ -10,7 +10,13 @@ Die Mod-Nutzer führen die Aktionen unter ihrem eigenen Account aus.
 
 Die vollständige Befehls- und Installationsanleitung steht in [ANLEITUNG.txt](ANLEITUNG.txt).
 
-## Neu in 1.2
+## Neu in 1.3
+
+- `.update` kann nach der geprüften Installation Minecraft neu starten und einmal zum bisherigen Server zurückkehren. Unterstützt Modrinth und direkte Fabric-Starts; die erste Installation von 1.3 benötigt noch einen manuellen Neustart.
+- `.RRmeme`, `.RR meme` und `.RR` zeigen das ausgewählte GIF eine Minute lang über der ganzen Minecraft-Spielansicht, mit einem eigenen lokalen Notenblock-Jingle.
+- Die Originalmelodie des Rick-Astley-Songs ist nicht enthalten; das GIF hat eine separate Quellenangabe unter `assets/unsortierer/RR_QUELLE.txt`.
+
+## Enthalten aus 1.2
 
 - Matrix-Overlay mit erfundenem Windows-Terminal, Kürbis-Sichtmaske und Meister-Bossbalken.
 - `.Mirror`, `.Twist`, `.orgasm`, `.hangover`, `.run`, `.matrix`, `.Meister`, `.trip`.
@@ -32,7 +38,7 @@ Er baut die Mod, führt die Tests und den echten Fabric-Client-Starttest aus und
 Die Versionsnummer wird als `<Major>.<Minor>.<1000 + Workflow-Laufnummer>` erzeugt.
 
 Clients benötigen einmalig eine Version ab 1.2 mit eingebautem Updater. Danach kann `xqomenx` per `.update` aktualisieren.
-Der Mod-Nutzer beendet Minecraft und wartet vor dem nächsten Start kurz zwei bis drei Sekunden.
+Ab 1.3 kann der unterstützte Client dies einschließlich Server-Rückverbindung selbst übernehmen. Bei manuellen Updates Minecraft schließen und vor dem nächsten Start kurz zwei bis drei Sekunden warten.
 Die vorherige JAR wird unter `.unsortierer-updates/backups` gesichert.
 
 ## Lokal bauen
@@ -45,4 +51,4 @@ Ein vollständiger Mehrspieler-Spieltest mit beliebigen Modpaketen wird durch di
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Minecraft und Fabric API sind eigenständige Projekte und nicht Bestandteil dieses Quellcodes.
+MIT, siehe [LICENSE](LICENSE). Minecraft und Fabric API sind eigenständige Projekte. Das ausgewählte externe GIPHY-GIF ist nicht von der MIT-Lizenz des Quellcodes umfasst; siehe seine Quellenangabe.

@@ -2,6 +2,9 @@ package de.qomen.unsortierer;
 
 import de.qomen.unsortierer.update.UpdateInstaller;
 import de.qomen.unsortierer.update.UpdateRelease;
+import de.qomen.unsortierer.update.RestartCommand;
+import de.qomen.unsortierer.update.ReconnectTicket;
+import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -101,5 +104,48 @@ class UpdateInstallerTest {
     }
     public static final class SleepingProcess {
         public static void main(String[] args) throws Exception { Thread.sleep(30_000); }
+    }
+
+    @Test
+    void waitsInstallsThenStartsANewJavaProcessAndCreatesASingleReconnectTicket() throws Exception {
+        Fixture f=fixture();
+        Path job=f.job().resolveSibling("job-restart-test.properties");
+        String javaExecutable=Path.of(System.getProperty("java.home"),"bin","java").toString();
+        String tests=Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
+        Process fakeGame=new ProcessBuilder(javaExecutable,"-cp",tests,SleepingProcess.class.getName()).start();
+        Process helper=null;
+        try {
+            f.data().setProperty("pid",Long.toString(fakeGame.pid()));
+            f.data().setProperty("processStarted",Long.toString(fakeGame.info().startInstant().orElseThrow().toEpochMilli()));
+            f.data().setProperty("restart","true"); f.data().setProperty("newVersion","1.2.1");
+            f.data().setProperty("serverAddress","example.org:25566"); f.data().setProperty("serverName","Test Server");
+            store(job,f.data());
+            Files.writeString(Path.of(job+".restart"),"restart");
+            Path marker=temp.resolve("restarted.txt");
+            var command=new RestartCommand(f.root(),List.of(javaExecutable,"-cp",tests,RelaunchProbe.class.getName(),
+                    f.target().toString(),marker.toString(),"credential-only-in-memory"));
+            helper=new ProcessBuilder(javaExecutable,"-jar",Path.of("build/installer/installer.jar").toAbsolutePath().toString(),job.toString())
+                    .redirectErrorStream(true).redirectOutput(temp.resolve("restart-helper.log").toFile()).start();
+            try(var pipe=helper.getOutputStream()) {command.writeTo(pipe);}
+            long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+            while(!Files.exists(Path.of(job+".ready")) && helper.isAlive() && System.nanoTime()<deadline) Thread.sleep(25);
+            assertTrue(Files.exists(Path.of(job+".ready")));
+            assertFalse(Files.exists(marker)); assertTrue(Files.exists(f.oldJar()));
+            fakeGame.destroy(); assertTrue(fakeGame.waitFor(5,TimeUnit.SECONDS));
+            assertTrue(helper.waitFor(15,TimeUnit.SECONDS)); assertEquals(0,helper.exitValue());
+            deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
+            while(!Files.exists(marker) && System.nanoTime()<deadline) Thread.sleep(25);
+            assertEquals("new version|credential accepted",Files.readString(marker));
+            assertTrue(Files.exists(Path.of(job+".launched")));
+            assertFalse(Files.readString(job).contains("credential-only-in-memory"));
+            assertEquals("example.org:25566",ReconnectTicket.consume(f.root(),"1.2.1",System.currentTimeMillis()).orElseThrow().address());
+            assertTrue(ReconnectTicket.consume(f.root(),"1.2.1",System.currentTimeMillis()).isEmpty());
+        } finally {fakeGame.destroyForcibly(); if(helper!=null)helper.destroyForcibly();}
+    }
+    public static final class RelaunchProbe {
+        public static void main(String[] args) throws Exception {
+            if(!args[2].equals("credential-only-in-memory")) throw new AssertionError("argument lost");
+            Files.writeString(Path.of(args[1]),Files.readString(Path.of(args[0]))+"|credential accepted");
+        }
     }
 }

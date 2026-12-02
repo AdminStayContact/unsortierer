@@ -46,7 +46,7 @@ public final class ChatCommands {
             case "sitz" -> Action.SIT;
             case "komm" -> Action.CROUCH;
             case "gib" -> Action.GIVE;
-            case "rr" -> Action.RICKROLL;
+            case "rr", "rrmeme", "rr meme" -> Action.RICKROLL;
             case "halt stop" -> Action.HALT_STOP;
             case "freeze", "freze" -> Action.FREEZE;
             case "frei", "stopp", "stop" -> Action.FREE;
@@ -65,7 +65,8 @@ public final class ChatCommands {
             default -> Action.SAY;
         };
         long cooldown = switch (action) {
-            case RICKROLL, HALT_STOP -> 30_000;
+            case RICKROLL -> 60_000;
+            case HALT_STOP -> 30_000;
             case MATRIX, UPDATE, MEISTER -> 20_000;
             case TWIST, TWISTINV -> 2_000;
             case SAY, CORDS -> 5_000;
