@@ -121,6 +121,10 @@ BEFEHLSLISTE
   Quelle: https://giphy.com/gifs/rickroll-rick-roll-romuloroyo-UoTiYh27n5nnmVjAi6
   Zwischen Starts liegen mindestens 60 Sekunden. .frei und das
   Verlassen des Servers beenden Bild und die eigenen Sounds.
+  Der Mod-Nutzer sieht lokal "RR-Meme wird geladen" und danach
+  "RR-Meme gestartet". Ein Ladefehler wird mit Ursache angezeigt und
+  in logs/latest.log protokolliert. Das GIF benötigt keinen temporären
+  Dateipuffer; die Dekodierung läuft vollständig im Arbeitsspeicher.
 
 .Halt Stop
   Öffnet den Andreas-Clip "HALT STOP, jetzt rede ich" auf YouTube:

@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import javax.imageio.ImageIO;
+import javax.imageio.stream.MemoryCacheImageInputStream;
 import org.w3c.dom.Node;
 
 /** GIF disposal and frame timing, decoded once off the render thread. */
@@ -18,7 +19,7 @@ public record GifFrames(int width, int height, List<Frame> frames, long duration
         return frames.size() - 1;
     }
     public static GifFrames decode(InputStream source) throws IOException {
-        try (var input = ImageIO.createImageInputStream(source)) {
+        try (var input = new MemoryCacheImageInputStream(source)) {
             var readers = ImageIO.getImageReadersByFormatName("gif");
             if (!readers.hasNext()) throw new IOException("GIF-Decoder fehlt");
             var reader = readers.next();

@@ -13,6 +13,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
+import org.slf4j.LoggerFactory;
 
 final class ClientMeme {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("unsortierer", "rr_meme");
@@ -29,6 +30,7 @@ final class ClientMeme {
     static void start(Minecraft client) {
         long request = ++generation;
         Object connection = client.getConnection();
+        client.player.sendSystemMessage(Component.literal("[Unsortierer] RR-Meme wird geladen ..."));
         if (loaded == null) loaded = CompletableFuture.supplyAsync(() -> {
             try (var input = ClientMeme.class.getResourceAsStream("/assets/unsortierer/rr_meme.gif")) {
                 if (input == null) throw new IllegalStateException("Meme fehlt");
@@ -37,8 +39,17 @@ final class ClientMeme {
         });
         loaded.whenComplete((gif, error) -> client.execute(() -> {
             if (request != generation || client.player == null || client.getConnection() != connection) return;
-            if (error != null) { client.player.sendSystemMessage(Component.literal("[Unsortierer] RR-Meme konnte nicht geladen werden.")); return; }
+            if (error != null) {
+                loaded = null;
+                Throwable cause = error;
+                while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
+                LoggerFactory.getLogger("unsortierer").warn("RR-Meme konnte nicht geladen werden", error);
+                client.player.sendSystemMessage(Component.literal("[Unsortierer] RR-Meme konnte nicht geladen werden: "
+                        + cause.getClass().getSimpleName() + ": " + cause.getMessage()));
+                return;
+            }
             frames = gif; started = ClientPranks.now(); lastBeat = -1; active = true;
+            client.player.sendSystemMessage(Component.literal("[Unsortierer] RR-Meme gestartet: 60 Sekunden."));
         }));
     }
     static void stop() {

@@ -44,6 +44,7 @@ public final class ClientBootstrapSmoke {
         if (!Boolean.TRUE.equals(tripState.getMethod("unsortierer$isMob").invoke(state))) throw new AssertionError("Trip marker failed");
         Class.forName("net.minecraft.client.renderer.entity.LivingEntityRenderer", false, game);
         TripRenderSmoke.verify(game);
+        verifyPackagedMemeOnWorker(game);
         System.out.println("UNSORTIERER_CLIENT_SMOKE_OK: packaged JAR, entrypoints, all mixin targets and actual key interception");
     }
 
@@ -85,6 +86,21 @@ public final class ClientBootstrapSmoke {
         } catch (InvocationTargetException error) {
             throw new RuntimeException(name + "." + method + " failed", error.getCause());
         }
+    }
+
+    private static void verifyPackagedMemeOnWorker(ClassLoader game) throws Exception {
+        Object gif = java.util.concurrent.CompletableFuture.supplyAsync(() -> {
+            try {
+                Class<?> frames = Class.forName("de.qomen.unsortierer.GifFrames", true, game);
+                try (var input = frames.getResourceAsStream("/assets/unsortierer/rr_meme.gif")) {
+                    if (input == null) throw new AssertionError("Packaged meme resource is not visible to Fabric");
+                    return frames.getMethod("decode", java.io.InputStream.class).invoke(null, input);
+                }
+            } catch (Exception failure) { throw new RuntimeException("Meme worker decode failed", failure); }
+        }).get(30, java.util.concurrent.TimeUnit.SECONDS);
+        var frames = (java.util.List<?>) gif.getClass().getMethod("frames").invoke(gif);
+        if (frames.size() != 32) throw new AssertionError("Unexpected packaged meme frame count");
+        System.out.println("UNSORTIERER_MEME_WORKER_SMOKE_OK: packaged GIF decodes through the Fabric loader on a worker thread");
     }
 
 }
