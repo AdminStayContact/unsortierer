@@ -111,7 +111,7 @@ BEFEHLSLISTE
   /Serverbefehle bleiben unverändert. Steuerbefehle von xqomenx und
   WilderGeists .sitz bleiben ebenfalls unverändert erkennbar.
 
-.RRmeme (auch .RR meme oder .RR)
+.rr-meme (auch .RRmeme, .RR meme oder .RR)
   Zeigt das vom Nutzer gewählte GIPHY-Rickroll-GIF für 60 Sekunden
   über die ganze Minecraft-Spielansicht. Ein eigener Notenblock-Jingle
   mit Harfe, Bass und Snare läuft gleichzeitig lokal; echte Notenblöcke
@@ -135,7 +135,7 @@ bekommen auch diese Antworten den Zusatz "yo diggih ".
 
 NEUE BEFEHLE AB 1.2 – AUSSCHLIESSLICH FÜR xqomenx
 
-.cords
+.cords (auch .cordinaten oder .koordinaten)
   Die Person mit der Mod schreibt ihre aktuellen Blockkoordinaten X,
   Y und Z sowie die Dimension öffentlich unter ihrem eigenen Namen
   in den Serverchat. Beispiel:

@@ -46,7 +46,7 @@ public final class ChatCommands {
             case "sitz" -> Action.SIT;
             case "komm" -> Action.CROUCH;
             case "gib" -> Action.GIVE;
-            case "rr", "rrmeme", "rr meme" -> Action.RICKROLL;
+            case "rr", "rrmeme", "rr meme", "rr-meme" -> Action.RICKROLL;
             case "halt stop" -> Action.HALT_STOP;
             case "freeze", "freze" -> Action.FREEZE;
             case "frei", "stopp", "stop" -> Action.FREE;
@@ -61,7 +61,7 @@ public final class ChatCommands {
             case "hangover" -> Action.HANGOVER;
             case "run" -> Action.RUN;
             case "trip" -> Action.TRIP;
-            case "cords" -> Action.CORDS;
+            case "cords", "cordinaten", "koordinaten" -> Action.CORDS;
             default -> Action.SAY;
         };
         long cooldown = switch (action) {

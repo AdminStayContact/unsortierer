@@ -168,4 +168,18 @@ class ChatCommandsTest {
         assertEquals("yo diggih " + reply, session.outgoing(reply, "Steve"));
         assertEquals(".cords", session.outgoing(".cords", "xqomenx"));
     }
+
+    @Test
+    void reportedRrMemeHyphenSpellingTriggersTheMemeAndSharesItsCooldown() {
+        var session = new ChatCommands();
+        assertEquals(RICKROLL, session.receive("xqomenx", ".rr-meme", 0).action());
+        assertEquals(NONE, session.receive("xqomenx", ".RR", 59_999).action());
+        assertEquals(RICKROLL, session.receive("XQOMENX", ". RR-MEME", 60_000).action());
+        assertEquals(NONE, new ChatCommands().receive("WilderGeist", ".rr-meme", 0).action());
+        assertEquals(NONE, new ChatCommands().receive("Steve", ".rr-meme", 0).action());
+        for (String command : new String[]{".cordinaten", ".Koordinaten"}) {
+            assertEquals(CORDS, new ChatCommands().receive("xqomenx", command, 0).action());
+            assertEquals(NONE, new ChatCommands().receive("WilderGeist", command, 0).action());
+        }
+    }
 }

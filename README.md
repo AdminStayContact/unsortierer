@@ -13,7 +13,7 @@ Die vollständige Befehls- und Installationsanleitung steht in [ANLEITUNG.txt](A
 ## Neu in 1.3
 
 - `.update` kann nach der geprüften Installation Minecraft neu starten und einmal zum bisherigen Server zurückkehren. Unterstützt Modrinth und direkte Fabric-Starts; die erste Installation von 1.3 benötigt noch einen manuellen Neustart.
-- `.RRmeme`, `.RR meme` und `.RR` zeigen das ausgewählte GIF eine Minute lang über der ganzen Minecraft-Spielansicht, mit einem eigenen lokalen Notenblock-Jingle.
+- `.rr-meme`, `.RRmeme`, `.RR meme` und `.RR` zeigen das ausgewählte GIF eine Minute lang über der ganzen Minecraft-Spielansicht, mit einem eigenen lokalen Notenblock-Jingle.
 - Die Originalmelodie des Rick-Astley-Songs ist nicht enthalten; das GIF hat eine separate Quellenangabe unter `assets/unsortierer/RR_QUELLE.txt`.
 - Geschützte Modrinth-Starts, unbekannte Launcher und zu lange Windows-Startbefehle bleiben beim manuellen Neustart. Das laufende Spiel wird dafür nicht automatisch geschlossen.
 
@@ -23,7 +23,7 @@ Die vollständige Befehls- und Installationsanleitung steht in [ANLEITUNG.txt](A
 - `.Mirror`, `.Twist`, `.orgasm`, `.hangover`, `.run`, `.matrix`, `.Meister`, `.trip`.
 - `.trip` setzt Mobs einschließlich Villagern für 60 Sekunden rein visuell Drachenköpfe auf.
 - `.Twistinv` mischt alle 36 normalen Inventarplätze samt Hotbar, auch bei geschlossenem Inventar. Ganze Stapel und ihre Inhalte bleiben erhalten.
-- `.cords` lässt die Person mit der Mod ihre aktuellen X-/Y-/Z-Blockkoordinaten samt Dimension in den öffentlichen Serverchat schreiben.
+- `.cords`, `.cordinaten` und `.koordinaten` lassen die Person mit der Mod ihre aktuellen X-/Y-/Z-Blockkoordinaten samt Dimension in den öffentlichen Serverchat schreiben.
 - Die Client-Befehle können auch in der Luft, mit Elytra und im Kreativflug ausgelöst werden. `.Twistinv` unterstützt Kreativspieler außerhalb des Kreativ-Katalogs; der Sprung-Effekt wechselt im Kreativflug zwischen Steigen und Sinken.
 - `.update` lädt eine geprüfte neue Mod-Version von diesem Projekt und installiert sie nach dem Beenden von Minecraft.
 - F8 beendet die Effekte nicht mehr; die festgelegten Laufzeiten und der Besitzerbefehl `.frei` gelten weiter.
