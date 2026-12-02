@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "modId": "unsortierer",
   "minecraft": "26.3",
-  "version": "1.2.1003",
-  "url": "https://github.com/AdminStayContact/unsortierer/releases/download/v1.2.1003/unsortierer-1.2.1003%2B26.3.jar",
-  "sha256": "55860225727fb08af16d3b60c57f4742a47b2427b85c2a7b1e595071208cb42e",
-  "size": 96496
+  "version": "1.2.1004",
+  "url": "https://github.com/AdminStayContact/unsortierer/releases/download/v1.2.1004/unsortierer-1.2.1004%2B26.3.jar",
+  "sha256": "492c47eaba54f7c405f56ddcd31d50030771f37bdcf02171b2562ec0a510329d",
+  "size": 97731
 }
